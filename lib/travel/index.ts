@@ -1,6 +1,5 @@
 import { promises as fs } from "fs";
 import path from "path";
-import { unstable_cache } from "next/cache";
 import { feature } from "topojson-client";
 import type { FeatureCollection, Geometry } from "geojson";
 import type { Topology, GeometryCollection } from "topojson-specification";
@@ -21,6 +20,7 @@ import {
   loadDestinationsFile,
   loadTripMappings,
   seedDestinationsFromFlights,
+  seedDestinationsFromRoadTrips,
 } from "./destinations";
 
 const DATA_DIR = path.join(process.cwd(), "public/data");
@@ -31,29 +31,24 @@ const COUNTRIES_TOPO_PATH = path.join(DATA_DIR, "countries-110m.json");
 const COUNTRIES_GEO_PATH = path.join(DATA_DIR, "countries-110m.geojson");
 const ROAD_TRIPS_PATH = path.join(DATA_DIR, "road-trips.json");
 
-async function loadRoadTrips(): Promise<RoadTripPath[]> {
+async function loadRoadTrips(): Promise<RoadTrip[]> {
   try {
     const raw = await fs.readFile(ROAD_TRIPS_PATH, "utf-8");
-    const trips = JSON.parse(raw) as RoadTrip[];
-    const paths: RoadTripPath[] = [];
-
-    for (const trip of trips) {
-      const fromWaypoints =
-        trip.waypoints?.map((point) => [point.lat, point.lng] as [number, number]) ?? [];
-      const coords = fromWaypoints.length >= 2 ? fromWaypoints : (trip.path ?? []);
-      if (coords.length < 2) continue;
-      paths.push({
-        id: trip.id,
-        name: trip.name,
-        description: trip.description,
-        coords,
-      });
-    }
-
-    return paths;
+    return JSON.parse(raw) as RoadTrip[];
   } catch {
     return [];
   }
+}
+
+function toRoadTripPaths(trips: RoadTrip[]): RoadTripPath[] {
+  return trips.flatMap((trip) => {
+    const waypointCoords =
+      trip.waypoints?.map((point) => [point.lat, point.lng] as [number, number]) ?? [];
+    const coords = waypointCoords.length >= 2 ? waypointCoords : (trip.path ?? []);
+    return coords.length >= 2
+      ? [{ id: trip.id, name: trip.name, description: trip.description, coords }]
+      : [];
+  });
 }
 
 function toDestinationsData(manifest: TravelManifest): TravelDestinationsData {
@@ -153,12 +148,14 @@ export async function buildTravelManifest(options: {
   const flightDetails = buildFlightDetails(flights, coords);
   const arcs = groupRoutes(flights, coords);
   const points = buildAirportPoints(flights, coords);
-  const roadTrips = await loadRoadTrips();
-  const destinations = seedDestinationsFromFlights(
+  const roadTripSources = await loadRoadTrips();
+  const roadTrips = toRoadTripPaths(roadTripSources);
+  const flightDestinations = seedDestinationsFromFlights(
     flights,
     points,
     destinationsFile.places
   );
+  const destinations = seedDestinationsFromRoadTrips(roadTripSources, flightDestinations);
   const tripArcs = buildTripArcs(tripMappings, flightDetails, destinations);
   const pilotStats = computePilotStats(flightDetails);
 
@@ -217,10 +214,7 @@ async function readTravelManifest(): Promise<TravelManifest> {
 }
 
 export async function getTravelData(): Promise<TravelManifest> {
-  return unstable_cache(readTravelManifest, ["travel-manifest"], {
-    revalidate: 3600,
-    tags: ["travel"],
-  })();
+  return readTravelManifest();
 }
 
 async function readTravelDestinations(): Promise<TravelDestinationsData> {
@@ -236,8 +230,5 @@ async function readTravelDestinations(): Promise<TravelDestinationsData> {
 }
 
 export async function getTravelDestinationsData(): Promise<TravelDestinationsData> {
-  return unstable_cache(readTravelDestinations, ["travel-destinations"], {
-    revalidate: 3600,
-    tags: ["travel"],
-  })();
+  return readTravelDestinations();
 }

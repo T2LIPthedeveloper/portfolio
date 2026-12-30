@@ -159,7 +159,7 @@ export function TravelGlobe({ destinations, pilot, mode, className }: TravelGlob
         lng: place.lng,
         name: place.name,
         country: place.country,
-        size: 0.22,
+        size: 0.6,
         kind: "destination",
       }));
     }
@@ -262,7 +262,7 @@ export function TravelGlobe({ destinations, pilot, mode, className }: TravelGlob
             pointsData={pointsData}
             pointLat="lat"
             pointLng="lng"
-            pointAltitude={0.01}
+            pointAltitude={(point: { kind?: string }) => (point.kind === "destination" ? 0.02 : 0.01)}
             pointRadius="size"
             pointColor={(p: { kind?: string }) =>
               mode === "pilot"

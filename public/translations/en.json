@@ -22,14 +22,15 @@
       "href": "https://www.visa.com/",
       "startDate": "09/2025",
       "endDate": "Present",
-      "description": "Building the Visa Developer Platform with the Commercial & Money Movement Solutions team, enhancing B2B and B2C integrations with Visa's security and product offerings by leveraging AI, distributed systems and microservices.",
+      "description": "Modernizing VisaNet with the Clearing & Settlement Team to improve Visa's transaction capacity, volume and availability. Built AI features and distributed functionality for the Visa Developer Platform, enhancing B2B and B2C integrations with Visa's offerings.",
       "logo": "/logos/visa-white.png",
       "logoLight": "/logos/visa-dark.png",
       "skills": [
         "Java",
         "Spring Boot",
         "Microservices",
-        "Typescript"
+        "Typescript",
+        "C++"
       ]
     },
     {

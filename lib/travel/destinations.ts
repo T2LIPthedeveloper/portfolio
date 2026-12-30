@@ -6,6 +6,7 @@ import type {
   AirportPoint,
   FlightDetail,
   FlightRecord,
+  RoadTrip,
   TripArc,
 } from "@/types/travel";
 import { distanceMiles, flightKey } from "./distance";
@@ -90,6 +91,53 @@ export function seedDestinationsFromFlights(
       sources: ["flight"],
       firstVisit: flight.date.slice(0, 4),
     });
+  }
+
+  return Array.from(byId.values());
+}
+
+export function seedDestinationsFromRoadTrips(
+  roadTrips: RoadTrip[],
+  existing: DestinationPlace[]
+): DestinationPlace[] {
+  const byId = new Map(existing.map((place) => [place.id, place]));
+  const normalizedName = (name: string) =>
+    name.split(",")[0].trim().toLocaleLowerCase().replace(/\s+/g, " ");
+
+  for (const trip of roadTrips) {
+    for (const waypoint of trip.waypoints ?? []) {
+      const name = normalizedName(waypoint.name);
+      const existingPlace = Array.from(byId.values()).find(
+        (place) =>
+          normalizedName(place.name) === name &&
+          distanceMiles(place.lat, place.lng, waypoint.lat, waypoint.lng) < 30
+      );
+
+      if (existingPlace) {
+        if (!existingPlace.sources.includes("road-trip")) {
+          existingPlace.sources.push("road-trip");
+        }
+        continue;
+      }
+
+      const baseId = waypoint.name
+        .toLocaleLowerCase()
+        .normalize("NFKD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+      let id = baseId || `${waypoint.lat}-${waypoint.lng}`;
+      if (byId.has(id)) id = `${id}-${waypoint.lat.toFixed(3)}-${waypoint.lng.toFixed(3)}`;
+
+      byId.set(id, {
+        id,
+        name: waypoint.name,
+        country: "",
+        lat: waypoint.lat,
+        lng: waypoint.lng,
+        sources: ["road-trip"],
+      });
+    }
   }
 
   return Array.from(byId.values());

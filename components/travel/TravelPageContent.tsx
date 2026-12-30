@@ -204,7 +204,7 @@ export function TravelPageContent({ data }: TravelPageContentProps) {
                 renderItem={(place) => (
                   <div className="flex justify-between gap-2 py-1 text-sm">
                     <span className="text-text-primary">
-                      {place.name}, {place.country}
+                      {place.country ? `${place.name}, ${place.country}` : place.name}
                     </span>
                     <span className="shrink-0 font-mono text-xs uppercase text-text-muted">
                       {place.sources[0]}

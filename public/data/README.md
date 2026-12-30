@@ -152,6 +152,8 @@ Draw ordered driving / overland routes. Prefer **named waypoints** when you cove
 - `lat` / `lng` are decimal degrees.
 - Order = draw order on the globe (start → end).
 - No hard limit on waypoint count; dozens of stops are fine.
+- Named waypoints are also imported as destination markers; matching places are merged to avoid duplicates.
+- Flight arcs require coordinates for both airport codes in `data/airports.json` (or run the importer with `--geocode`).
 
 ### Example — long multi-city road trip
 
