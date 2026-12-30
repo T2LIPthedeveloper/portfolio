@@ -38,5 +38,13 @@
     "flightKeys": ["2025-01-24|SQ51"],
     "destinationIds": ["iah", "man", "sin"],
     "color": "#22d3ee"
+  },
+  {
+    "id": "den-2026",
+    "name": "Denver Visit",
+    "description": "Visited Denver, Rocky Mountain National Park and Aspen for skiing with family.",
+    "flightKeys": ["2026-12-24|WN313", "2026-12-30|DL3876"],
+    "destinationIds": ["aus", "den"],
+    "color": "#f97316"
   }
 ]

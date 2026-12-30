@@ -106,7 +106,10 @@ export function ChatWidget() {
       });
 
       const data = (await res.json()) as { reply?: string; error?: string };
-      const reply = data.reply ?? data.error ?? "Something went wrong.";
+      const reply =
+        res.status === 429
+          ? (data.error ?? "Too many messages. Try again in a minute.")
+          : (data.reply ?? data.error ?? "Something went wrong.");
 
       setMessages((current) => [
         ...current,

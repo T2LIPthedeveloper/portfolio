@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-27T22:21:18.738Z",
+  "generatedAt": "2026-12-30T03:52:51.924Z",
   "scopeNote": "Destination markers reflect lifetime visits. Flight arcs and Pilot Mode stats cover logged flights from 2017 onward. Add places you've visited outside the flight log below.",
   "stats": {
-    "totalFlights": 61,
-    "uniqueRoutes": 47,
-    "uniqueAirports": 26,
+    "totalFlights": 63,
+    "uniqueRoutes": 49,
+    "uniqueAirports": 27,
     "countries": 8
   },
   "arcs": [
@@ -727,6 +727,36 @@
       ],
       "fromIata": "SEA",
       "toIata": "AUS"
+    },
+    {
+      "startLat": 30.1975,
+      "startLng": -97.6664,
+      "endLat": 39.8561,
+      "endLng": -104.6737,
+      "count": 1,
+      "airlines": [
+        "Southwest Airlines (WN/SWA)"
+      ],
+      "dates": [
+        "2026-12-24"
+      ],
+      "fromIata": "AUS",
+      "toIata": "DEN"
+    },
+    {
+      "startLat": 39.8561,
+      "startLng": -104.6737,
+      "endLat": 30.1975,
+      "endLng": -97.6664,
+      "count": 1,
+      "airlines": [
+        "Delta Air Lines (DL/DAL)"
+      ],
+      "dates": [
+        "2026-12-30"
+      ],
+      "fromIata": "DEN",
+      "toIata": "AUS"
     }
   ],
   "points": [
@@ -809,7 +839,7 @@
       "name": "Bergstrom International",
       "city": "Austin",
       "country": "United States",
-      "visitCount": 8
+      "visitCount": 10
     },
     {
       "lat": 37.6213,
@@ -961,6 +991,15 @@
       "iata": "SEA",
       "name": "Seattle-Tacoma International",
       "city": "Seattle",
+      "country": "United States",
+      "visitCount": 2
+    },
+    {
+      "lat": 39.8561,
+      "lng": -104.6737,
+      "iata": "DEN",
+      "name": "Denver International",
+      "city": "Denver",
       "country": "United States",
       "visitCount": 2
     }
@@ -1158,9 +1197,100 @@
           -97.7431
         ]
       ]
+    },
+    {
+      "id": "denver-2026",
+      "name": "Denver Visit",
+      "description": "Visited Denver, Rocky Mountain National Park and Idaho Springs with my family. Visited Estes Park, skiied at Loveland Ski Area and explored abandoned mines in Idaho Springs.",
+      "coords": [
+        [
+          39.7392,
+          -104.9903
+        ],
+        [
+          40.3772,
+          -105.5217
+        ],
+        [
+          40.3428,
+          -105.6836
+        ],
+        [
+          40.3772,
+          -105.5217
+        ],
+        [
+          39.9614,
+          -105.5108
+        ],
+        [
+          39.8019,
+          -105.5141
+        ],
+        [
+          39.7425,
+          -105.5136
+        ],
+        [
+          39.68,
+          -105.897
+        ],
+        [
+          39.8019,
+          -105.5141
+        ],
+        [
+          39.7392,
+          -104.9903
+        ]
+      ]
     }
   ],
   "flights": [
+    {
+      "date": "2026-12-30",
+      "flightNumber": "DL3876",
+      "from": "Denver / Denver (DEN/KDEN)",
+      "to": "Austin / Bergstrom International (AUS/KAUS)",
+      "fromIata": "DEN",
+      "toIata": "AUS",
+      "airline": "Delta Air Lines (DL/DAL)",
+      "aircraft": "Embraer ERJ-170 (E170)",
+      "duration": "02:26:00",
+      "note": "Flying back from Denver.",
+      "key": "2026-12-30|DL3876|leg1",
+      "miles": 776,
+      "startLat": 39.8561,
+      "startLng": -104.6737,
+      "endLat": 30.1975,
+      "endLng": -97.6664,
+      "legNumber": 1,
+      "totalLegs": 1,
+      "journeyKey": "2026-12-30|DL3876",
+      "isMultiLeg": false
+    },
+    {
+      "date": "2026-12-24",
+      "flightNumber": "WN313",
+      "from": "Austin / Bergstrom International (AUS/KAUS)",
+      "to": "Denver / Denver (DEN/KDEN)",
+      "fromIata": "AUS",
+      "toIata": "DEN",
+      "airline": "Southwest Airlines (WN/SWA)",
+      "aircraft": "Boeing 737 MAX 8 (B38M)",
+      "duration": "02:15:00",
+      "note": "",
+      "key": "2026-12-24|WN313|leg1",
+      "miles": 776,
+      "startLat": 30.1975,
+      "startLng": -97.6664,
+      "endLat": 39.8561,
+      "endLng": -104.6737,
+      "legNumber": 1,
+      "totalLegs": 1,
+      "journeyKey": "2026-12-24|WN313",
+      "isMultiLeg": false
+    },
     {
       "date": "2026-06-21",
       "flightNumber": "DL848",
@@ -2977,6 +3107,88 @@
         "flight"
       ],
       "firstVisit": "2026"
+    },
+    {
+      "id": "den",
+      "name": "Denver",
+      "country": "United States",
+      "lat": 39.8561,
+      "lng": -104.6737,
+      "sources": [
+        "flight",
+        "road-trip"
+      ],
+      "firstVisit": "2026"
+    },
+    {
+      "id": "university-of-illinois-at-urbana-champaign-il",
+      "name": "University of Illinois at Urbana-Champaign, IL",
+      "country": "",
+      "lat": 40.1063,
+      "lng": -88.2237,
+      "sources": [
+        "road-trip"
+      ]
+    },
+    {
+      "id": "estes-park-co",
+      "name": "Estes Park, CO",
+      "country": "",
+      "lat": 40.3772,
+      "lng": -105.5217,
+      "sources": [
+        "road-trip"
+      ]
+    },
+    {
+      "id": "rocky-mountain-national-park-co",
+      "name": "Rocky Mountain National Park, CO",
+      "country": "",
+      "lat": 40.3428,
+      "lng": -105.6836,
+      "sources": [
+        "road-trip"
+      ]
+    },
+    {
+      "id": "nederland-co",
+      "name": "Nederland, CO",
+      "country": "",
+      "lat": 39.9614,
+      "lng": -105.5108,
+      "sources": [
+        "road-trip"
+      ]
+    },
+    {
+      "id": "central-city-co",
+      "name": "Central City, CO",
+      "country": "",
+      "lat": 39.8019,
+      "lng": -105.5141,
+      "sources": [
+        "road-trip"
+      ]
+    },
+    {
+      "id": "idaho-springs-co",
+      "name": "Idaho Springs, CO",
+      "country": "",
+      "lat": 39.7425,
+      "lng": -105.5136,
+      "sources": [
+        "road-trip"
+      ]
+    },
+    {
+      "id": "loveland-ski-area-co",
+      "name": "Loveland Ski Area, CO",
+      "country": "",
+      "lat": 39.68,
+      "lng": -105.897,
+      "sources": [
+        "road-trip"
+      ]
     }
   ],
   "tripMappings": [
@@ -3053,6 +3265,20 @@
         "sin"
       ],
       "color": "#22d3ee"
+    },
+    {
+      "id": "den-2026",
+      "name": "Denver Visit",
+      "description": "Visited Denver, Rocky Mountain National Park and Aspen for skiing with family.",
+      "flightKeys": [
+        "2026-12-24|WN313",
+        "2026-12-30|DL3876"
+      ],
+      "destinationIds": [
+        "aus",
+        "den"
+      ],
+      "color": "#f97316"
     }
   ],
   "tripArcs": [
@@ -3162,12 +3388,31 @@
           103.9915
         ]
       ]
+    },
+    {
+      "id": "den-2026",
+      "name": "Denver Visit",
+      "startLat": 30.1975,
+      "startLng": -97.6664,
+      "endLat": 39.8561,
+      "endLng": -104.6737,
+      "color": "#f97316",
+      "coords": [
+        [
+          30.1975,
+          -97.6664
+        ],
+        [
+          39.8561,
+          -104.6737
+        ]
+      ]
     }
   ],
   "pilotStats": {
-    "totalMiles": 115825,
-    "uniqueAircraft": 18,
-    "uniqueAirlines": 17,
+    "totalMiles": 117377,
+    "uniqueAircraft": 19,
+    "uniqueAirlines": 18,
     "dataSince": "2018",
     "topAircraft": [
       {
@@ -3193,9 +3438,9 @@
     ]
   },
   "destinationStats": {
-    "totalPlaces": 50,
+    "totalPlaces": 58,
     "totalCountries": 8,
-    "totalTrips": 12,
+    "totalTrips": 14,
     "lifetimeScope": true
   }
 }

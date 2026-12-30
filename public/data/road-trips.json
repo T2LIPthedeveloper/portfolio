@@ -225,5 +225,62 @@
                 "lng": -97.7431
             }
         ]
+    },
+    {
+        "id": "denver-2026",
+        "name": "Denver Visit",
+        "description": "Visited Denver, Rocky Mountain National Park and Idaho Springs with my family. Visited Estes Park, skiied at Loveland Ski Area and explored abandoned mines in Idaho Springs.",
+        "waypoints": [
+            {
+                "name": "Denver, CO",
+                "lat": 39.7392,
+                "lng": -104.9903
+            },
+            {
+                "name": "Estes Park, CO",
+                "lat": 40.3772,
+                "lng": -105.5217
+            },
+            {
+                "name": "Rocky Mountain National Park, CO",
+                "lat": 40.3428,
+                "lng": -105.6836
+            },
+            {
+                "name": "Estes Park, CO",
+                "lat": 40.3772,
+                "lng": -105.5217
+            },
+            {
+                "name": "Nederland, CO",
+                "lat": 39.9614,
+                "lng": -105.5108
+            },
+            {
+                "name": "Central City, CO",
+                "lat": 39.8019,
+                "lng": -105.5141
+            },
+            {
+                "name": "Idaho Springs, CO",
+                "lat": 39.7425,
+                "lng": -105.5136
+            },
+            {
+                "name": "Loveland Ski Area, CO",
+                "lat": 39.6800,
+                "lng": -105.897
+            },
+            {
+                "name": "Central City, CO",
+                "lat": 39.8019,
+                "lng": -105.5141
+            },
+            {
+                "name": "Denver, CO",
+                "lat": 39.7392,
+                "lng": -104.9903
+            }
+        ]
     }
 ]

@@ -1,6 +1,6 @@
 import type { Content } from "@/types/content";
 
-export function buildPortfolioContext(content: Content): string {
+export function buildPortfolioContext(content: Content, resumeText: string): string {
   const { general, experiences, projects, certifications } = content;
 
   const about = general.about.join("\n");
@@ -45,5 +45,8 @@ ${certificationSummary}
 
 Projects:
 ${projectSummary}
+
+Resume:
+${resumeText}
 `;
 }
