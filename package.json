@@ -46,5 +46,11 @@
     "eslint-config-next": "^15.5.21",
     "topojson-client": "^3.1.0",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "postcss": "$postcss"
+  },
+  "resolutions": {
+    "postcss": "8.5.23"
   }
 }
